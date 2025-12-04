@@ -1,0 +1,8 @@
+........                                                                 [100%]
+============================== warnings summary ===============================
+tests/test_v2_service.py::TestWeatherServiceV2::test_idempotency_cached_response
+  C:\Users\v-kaelincai\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:976: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+    return asyncio.get_event_loop_policy()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 2.23s

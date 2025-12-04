@@ -1,0 +1,32 @@
+..F
+================================== FAILURES ===================================
+______ TestWeatherAPIIntegration.test_api_springfield_returns_500_error _______
+
+self = <tests.test_api_integration.TestWeatherAPIIntegration testMethod=test_api_springfield_returns_500_error>
+
+    def test_api_springfield_returns_500_error(self):
+        """
+        Test that Springfield API call returns 500 error
+    
+        Expected: Should return 200 with valid data
+        Actual: Returns 500 Internal Server Error due to bugs
+    
+        This test SHOULD FAIL
+        """
+        # Set mock data for Springfield (has null temperature and only 5 days)
+        api_client.set_mock_response("Springfield", self.mock_data["Springfield"])
+    
+        # Make API request
+        response = self.client.get('/weather/Springfield?days=7')
+    
+        # This assertion will FAIL - we get 500 instead of 200
+>       self.assertEqual(response.status_code, 200,
+                        f"Expected 200 but got {response.status_code}. "
+                        f"Response: {response.get_json()}")
+E       AssertionError: 500 != 200 : Expected 200 but got 500. Response: {'error': 'Internal Server Error', 'message': "NullPointerException: unsupported operand type(s) for *: 'NoneType' and 'int'", 'status': 'error'}
+
+issue_project\tests\test_api_integration.py:51: AssertionError
+=========================== short test summary info ===========================
+FAILED issue_project/tests/test_api_integration.py::TestWeatherAPIIntegration::test_api_springfield_returns_500_error
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed, 1 warning in 0.32s
