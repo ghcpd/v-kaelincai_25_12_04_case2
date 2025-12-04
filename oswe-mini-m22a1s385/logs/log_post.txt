@@ -1,0 +1,2 @@
+2025-12-04T10:00:00Z INFO rid-123 Processed request city=NewYork days=7
+2025-12-04T10:01:00Z WARN rid-124 Partial data returned for Springfield days=7 got=5

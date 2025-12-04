@@ -1,0 +1,7 @@
+flask
+requests
+tenacity
+pybreaker
+pytest
+pytest-cov
+pydantic

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {"id": "normal_newyork", "city": "NewYork", "days": 7},
+    {"id": "null_temps_partial", "city": "Springfield", "days": 7},
+    {"id": "partial_days", "city": "Springfield", "days": 10},
+    {"id": "retry_success", "city": "RetryVille", "days": 3},
+    {"id": "idempotency", "city": "NewYork", "days": 7, "request_id": "idempotent-1"}
+  ]
+}
