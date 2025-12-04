@@ -1,0 +1,1 @@
+[placeholder] logs will include structured JSON with request_id, appointment_id, masked fields, timestamps, and outcome
