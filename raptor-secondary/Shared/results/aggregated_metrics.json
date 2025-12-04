@@ -1,0 +1,16 @@
+{
+  "pre": {
+    "total_tests": 8,
+    "pass_count": 7,
+    "fail_count": 1,
+    "p50_duration_s": null,
+    "p95_duration_s": null
+  },
+  "post": {
+    "total_tests": 6,
+    "pass_count": 6,
+    "fail_count": 0,
+    "p50_duration_s": 0.0202691555,
+    "p95_duration_s": 0.0357911587
+  }
+}

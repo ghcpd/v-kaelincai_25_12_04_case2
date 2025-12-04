@@ -1,0 +1,34 @@
+[
+  {
+    "name": "healthy_path",
+    "idempotency_key": "idem-healthy",
+    "customer_id": "cust-healthy",
+    "mode": "immediate_success"
+  },
+  {
+    "name": "idempotent_duplicate",
+    "idempotency_key": "idem-dup",
+    "customer_id": "cust-dup",
+    "mode": "immediate_success"
+  },
+  {
+    "name": "retry_backoff",
+    "idempotency_key": "idem-retry",
+    "customer_id": "cust-retry",
+    "mode": "fail_n_then_success",
+    "fail_n": 2
+  },
+  {
+    "name": "timeout_circuit",
+    "idempotency_key": "idem-timeout",
+    "customer_id": "cust-timeout",
+    "mode": "always_timeout",
+    "delay_seconds": 0.2
+  },
+  {
+    "name": "failure_compensation",
+    "idempotency_key": "idem-fail",
+    "customer_id": "cust-fail",
+    "mode": "always_fail"
+  }
+]

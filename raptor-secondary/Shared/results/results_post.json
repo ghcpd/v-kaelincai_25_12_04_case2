@@ -1,0 +1,33 @@
+{
+  "total_tests": 6,
+  "pass_count": 6,
+  "fail_count": 0,
+  "p50_duration_s": 0.020269155502319336,
+  "p95_duration_s": 0.03579115867614746,
+  "tests": {
+    "tests/test_post_change.py::test_healthy_path": {
+      "outcome": "passed",
+      "duration_s": 0.0052967071533203125
+    },
+    "tests/test_post_change.py::test_idempotency_returns_same_appointment": {
+      "outcome": "passed",
+      "duration_s": 0.0033235549926757812
+    },
+    "tests/test_post_change.py::test_retry_with_backoff_eventually_succeeds": {
+      "outcome": "passed",
+      "duration_s": 0.03524160385131836
+    },
+    "tests/test_post_change.py::test_timeout_opens_circuit": {
+      "outcome": "passed",
+      "duration_s": 0.6379396915435791
+    },
+    "tests/test_post_change.py::test_compensation_and_outbox_on_failure": {
+      "outcome": "passed",
+      "duration_s": 0.03579115867614746
+    },
+    "tests/test_post_change.py::test_outbox_dispatch_marks_sent": {
+      "outcome": "passed",
+      "duration_s": 0.0025491714477539062
+    }
+  }
+}

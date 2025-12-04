@@ -1,0 +1,26 @@
+{
+  "healthy_path": {
+    "state": "confirmed",
+    "outcome": "passed"
+  },
+  "idempotent_duplicate": {
+    "state": "confirmed",
+    "outcome": "passed",
+    "same_id": true
+  },
+  "retry_backoff": {
+    "state": "confirmed",
+    "attempts": 3,
+    "outcome": "passed"
+  },
+  "timeout_circuit": {
+    "state": "failed",
+    "outcome": "failed",
+    "circuit": "open"
+  },
+  "failure_compensation": {
+    "state": "failed",
+    "outcome": "failed",
+    "outbox_failed_event": true
+  }
+}
