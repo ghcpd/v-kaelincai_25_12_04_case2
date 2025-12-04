@@ -1,0 +1,12 @@
+{
+  "exit_code": 1,
+  "total_tests": 8,
+  "pass_count": 7,
+  "fail_count": 1,
+  "failed_tests": [
+    {
+      "nodeid": "tests/test_api_integration.py::TestWeatherAPIIntegration::test_api_springfield_returns_500_error",
+      "message": "Expected 200 but got 500 (NullPointerException due to None temperature)"
+    }
+  ]
+}

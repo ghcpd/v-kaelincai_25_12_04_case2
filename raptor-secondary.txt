@@ -1,0 +1,469 @@
+CCJJLL630: Role & Scope
+Role: Senior architecture and delivery engineer.
+Mission: Analyze the legacy system and design a greenfield replacement (not an in-place refactor).
+Workspace: Create relevant project files under [raptor-secondary].
+
+Object & Inputs
+Object: [issue_project]
+Input assets (optional): Codebase, APIs/Schemas, logs, monitoring, test commands, run recordings, etc. [[links or summaries]]
+
+Activities (Analyze → Conclude)
+3.1 Clarification & Data Collection
+
+List missing data/assumptions.
+Draft a collection checklist: code, logs, traffic, DB snapshots.
+3.2 Background Reconstruction (Model Output)
+
+From visible assets, infer legacy business context, core flows, boundaries, dependencies.
+Highlight uncertainties.
+3.3 Current-State Scan & Root-Cause Analysis
+
+Identify issues by category: Functionality, Performance, Reliability, Security, Maintainability, Cost.
+Provide a table: Category | Symptom | Likely Root Cause | Evidence / Needed Evidence.
+For high-priority issues: give hypothesis chains and validation methods; if issues are known, provide fix paths with causal chains.
+3.4 New System Design (Greenfield Replacement)
+
+Target state: capability boundaries, service decomposition, unified state machine, idempotency/retry/timeout/circuit-breaker strategies, compensation (Saga/outbox).
+Architecture and data flow: prose plus ASCII diagrams; key interfaces/Schemas/validation (including field constraints).
+Migration and parallel run (if needed): read/write cutover, backfill, dual-write/shadow traffic, rollback paths.
+3.5 Testing & Acceptance (Dynamically Generated)
+
+Derive at least 5 repeatable integration tests from crash points/risks.
+Each test case: Target issue | Preconditions/Data | Steps | Expected outcome | Observability assertions (logs/metrics/events).
+Coverage: idempotency; retry with backoff; timeout propagation/circuit breaking; compensation/Saga/outbox; audit/reconciliation; healthy path. If a risk does not exist, state why.
+Acceptance criteria: Given-When-Then or quantified SLO/SLA.
+AI Output Requirements (Appointment Scenario Focus)
+Lifecycle mapping: init → in-progress → success/failure; mark crash points (uncaught exceptions, timeout propagation, missing idempotency).
+Root-cause evidence: stack/log snippets; state snapshots (request ID, calendar response, DB state).
+Improvements: idempotency keys; retry + backoff; circuit breaker/timeout; transactional outbox or Saga compensation; unified state machine.
+Integration tests: as per 3.5.
+Structured logging schema: unique appointment/request ID; sensitive fields masked.
+One-click test fixture: single command runs all scenarios; outputs pass/fail and key metrics (success rate, retry counts, idempotency assertions).
+Deliverable Structure
+src/ # v2 integration/adaptation runtime code
+mocks/ # /api/v2 mock (immediate/pending/delayed)
+data/ # test_data.json, expected_postchange.json
+tests/ # test_post_change.py, etc.
+logs/ # log_post.txt
+results/ # results_post.json + timing
+requirements.txt
+setup.sh
+run_tests.sh
+Shared/ # Repo root
+test_data.json # ≥5 canonical cases
+run_all.sh # run Project A/B, collect artifacts
+compare_report.md # correctness diff, p50/p95 latency, errors/retries, rollout guidance
+results/ # results_pre.json, results_post.json, aggregated_metrics.json
+README.md # how to run/interpret, limits, rollout strategy
+
+Output Formatting
+
+Use structured numbering, tables preferred, explicit reasoning.
+If information is missing, provide clarifications and assumptions first.
+Describe scripts/commands with purpose.
+Provide API/data examples in JSON with field constraints.
+
+
+GitHub Copilot: Created 7 todos
+
+Starting: *Scan legacy issue_project* (1/7)
+
+Read [](file:///c%3A/c/workspace/issue_project)
+
+Read [](file:///c%3A/c/workspace/issue_project/README.md)
+
+Read [](file:///c%3A/c/workspace/issue_project/KNOWN_ISSUE.md)
+
+Read [](file:///c%3A/c/workspace/issue_project/src/weather_service.py)
+
+Completed: *Scan legacy issue_project* (1/7)
+
+Starting: *Analyze and document current-state* (2/7)
+
+Read [](file:///c%3A/c/workspace/raptor-secondary)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/mocks/api/v2)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/data)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/tests)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/logs)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/results)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/requirements.txt)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/__init__.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/state.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/models.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/idempotency.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/outbox.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/repository.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/circuit_breaker.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/logging_utils.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/service.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/mocks/api/v2/mock_external_api.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/src/api.py)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/tests/conftest.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/tests/test_post_change.py)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/data/test_data.json)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared/test_data.json)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/data/expected_postchange.json)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared/results)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/setup.sh)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/run_tests.sh)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared/run_all.sh)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Starting: *Design greenfield architecture* (3/7)
+
+Starting: *Implement new raptor-secondary scaffold* (4/7)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/run_tests.ps1)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/setup.ps1)
+
+Read [](file:///c%3A/c/workspace/raptor-secondary)
+
+Completed: *Implement new raptor-secondary scaffold* (4/7)
+
+Starting: *Implement integration tests and harness* (5/7)
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\c\\workspace\\raptor-secondary"
+}
+
+Installing packages fastapi>=0.110.0, pydantic>=2.6.0, pytest>=7.4.0, uvicorn>=0.28.0 in Python 3.12.12 (pythonEnv3.12)
+Completed with input: {
+  "packageList": [
+    "pydantic>=2.6.0",
+    "pytest>=7.4.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0"
+  ],
+  "resourcePath": "c:\\c\\workspace\\raptor-secondary"
+}
+
+Ran terminal command: cd c:\c\workspace\raptor-secondary; C:/pythonEnv3.12/.venv/Scripts/python.exe -m pytest -q
+
+Read [](file:///c%3A/c/workspace/raptor-secondary/results/results_post.json)
+
+Read [](file:///c%3A/c/workspace/raptor-secondary/logs/log_post.txt)
+
+Read [](file:///c%3A/c/workspace/issue_project/requirements.txt)
+
+Installing Flask==3.0.0 in Python 3.12.12 (pythonEnv3.12)
+Completed with input: {
+  "packageList": [
+    "Flask==3.0.0"
+  ],
+  "resourcePath": "c:\\c\\workspace\\issue_project"
+}
+
+Ran terminal command: cd c:\c\workspace\issue_project; C:/pythonEnv3.12/.venv/Scripts/python.exe -m pytest -q
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared/results/results_pre.json)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/README.md)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared/compare_report.md)
+
+Read [](file:///c%3A/c/workspace/raptor-secondary/results/results_post.json)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared/results/results_post.json)
+
+Created [](file:///c%3A/c/workspace/raptor-secondary/Shared/results/aggregated_metrics.json)
+
+Completed: *Design greenfield architecture* (3/7)
+
+Completed: *Implement integration tests and harness* (5/7)
+
+Completed: *Run tests and capture artifacts* (6/7)
+
+Completed: *Compose compare_report and README* (7/7)
+
+Read [](file:///c%3A/c/workspace/raptor-secondary/Shared)
+
+## ⚙️ 3.1 Clarifications & Assumptions
+- Legacy domain is weather; mission targets **appointment scheduling** → pivot assumed.
+- No prod logs/DB/traffic provided; inferred from issue_project.
+- External calendar unspecified → mocked (`mocks/api/v2/mock_external_api.py`).
+- SLAs absent → assume p95 < 1s for in-memory flows.
+- Idempotency enforced at service layer.
+
+**Collection checklist:** code ✅, tests ✅, logs ❌ (generated post), traffic ❌, DB snapshots ❌, monitoring ❌.
+
+---
+
+## 🧩 3.2–3.3 Background & Current-State Scan
+**Legacy flow:** API → `WeatherService.get_forecast` → `_process_forecast` (null & bounds bugs).
+
+| Category        | Symptom                            | Likely Root Cause                                | Evidence / Needed |
+|-----------------|------------------------------------|--------------------------------------------------|-------------------|
+| Functionality   | 500 on Springfield                 | No null/bounds checks in `_process_forecast`     | Failing test `test_api_springfield_returns_500_error` |
+| Reliability     | Crashes on malformed external data | Trusts external data                            | Code lines 54–56  |
+| Maintainability | No schemas/state/idempotency       | All logic inline                                 | Code structure    |
+| Performance     | N/A                                | N/A                                              | Needs metrics     |
+| Security/Cost   | N/A                                | N/A                                              | Needs analysis    |
+
+**Hypothesis chain:** Null/partial data → `TypeError`/`IndexError` → API 500. Validation: existing tests (1 fail).
+
+---
+
+## 🏗️ 3.4 Greenfield Design (Raptor Secondary)
+**Capability boundaries:** Appointment service with state machine, idempotency, retries, circuit breaker, saga/outbox.
+
+**State machine:** `initiated → reserved → confirmed → cancellation_pending → cancelled/failed`  
+**Allowed transitions:** see `src/state.py`.
+
+**Reliability patterns**
+- **Idempotency:** `InMemoryIdempotencyStore` keyed by `idempotency_key+op`.
+- **Retries + backoff:** Exponential (base 10 ms) up to 3 attempts.
+- **Timeouts & circuit breaker:** Opens after 2 failures; half-open after 1 s.
+- **Saga/compensation:** On reserve failure → `failed` + `appointment.failed` event; cancel failure likewise.
+- **Transactional outbox:** `InMemoryOutbox` + dispatcher.
+
+**Architecture (ASCII)**
+```
+Client → FastAPI (/appointments) → AppointmentService
+    ├─ IdempotencyStore ─ Repo (in-mem)
+    ├─ CircuitBreaker   ─ Outbox ─ Dispatcher
+    └─ ExternalCalendar (mock modes: success/fail/timeout)
+```
+
+**Schemas (see README.md)**
+- `AppointmentRequest`: `idempotency_key` (1..64), `customer_id` (1..64), `slot_start`, `duration_minutes` (1..480), `notes?`, `metadata?`.
+- `OutboxEvent`: `{id, appointment_id, type, payload, status}`.
+
+**Migration & parallel run**
+- Shadow reads to v2; compare.
+- Backfill open appointments; dual-write with idempotency.
+- Cutover with feature flag; rollback keeps v1 hot.
+
+---
+
+## 🧪 3.5 Tests & Acceptance
+**Integration tests (≥6)** in `tests/test_post_change.py`:
+
+| # | Target Risk                    | Steps / Preconditions                  | Expected / Observability |
+|---|--------------------------------|----------------------------------------|--------------------------|
+| 1 | Healthy path                   | `mode=immediate_success`               | `confirmed`; 2 outbox events; logs `appointment-initiated/confirmed` |
+| 2 | Idempotency                    | Same `idempotency_key` twice           | Same `appointment_id`; no extra events; log `idempotent-return` |
+| 3 | Retry + backoff                | `mode=fail_n_then_success`, `fail_n=2` | Attempts=3; `confirmed`; retry logs |
+| 4 | Timeout → circuit breaker      | `mode=always_timeout`, delay>timeout   | First `ReservationFailed`; next `CircuitOpenError`; log `reserve-timeout` + `circuit-open` |
+| 5 | Compensation/Saga/outbox       | `mode=always_fail`                     | State `failed`; outbox `appointment.failed` |
+| 6 | Outbox dispatch/reconciliation | Dispatch after create                  | Events marked `sent` |
+
+**Acceptance (Given-When-Then):** Idempotent creates return same ID; retries succeed within attempts; circuit opens on sustained timeouts; failures emit `appointment.failed` and log IDs; outbox transitions to `sent`/`failed`.
+
+---
+
+## 📁 Files Created (excerpt)
+- service.py — orchestration, retries, idempotency, circuit breaker, saga/outbox.
+- `src/state.py`, `src/models.py`, `src/idempotency.py`, `src/outbox.py`, `src/circuit_breaker.py`.
+- `mocks/api/v2/mock_external_api.py` — configurable external behaviors.
+- `tests/conftest.py` — metrics hook writing results_post.json.
+- `tests/test_post_change.py` — 6 integration tests.
+- `data/test_data.json`, `data/expected_postchange.json`.
+- log_post.txt, results_post.json.
+- `Shared/compare_report.md`, `Shared/run_all.sh`, `Shared/test_data.json`, `Shared/results/*.json`.
+- README.md, requirements.txt, `setup.sh|ps1`, `run_tests.sh|ps1`.
+
+---
+
+## 📊 Results & Rollout
+| Metric              | Legacy (issue_project) | Greenfield (raptor-secondary) |
+|---------------------|--------------------------|---------------------------------|
+| Tests passed/total  | 7/8 (1 fail)             | 6/6 (all pass)                  |
+| p50 / p95 (s)       | N/A                      | 0.0203 / 0.0358                 |
+| Idempotency         | ❌                       | ✅                              |
+| Retries/Backoff     | ❌                       | ✅                              |
+| Circuit breaker     | ❌                       | ✅                              |
+| Saga/Outbox         | ❌                       | ✅                              |
+
+**Rollout:** Shadow reads → dual-write with idempotency → ramp traffic (1%→100%) watching error budget (<0.1%) → enable outbox consumers → rollback via feature flag.
+
+---
+
+## 🔧 How to Run
+```bash
+# Setup (Unix)            # Windows PowerShell
+./setup.sh                ./setup.ps1
+
+# Run greenfield tests
+./run_tests.sh            ./run_tests.ps1
+
+# Pre/post comparison (Unix)
+./Shared/run_all.sh
+```
+Artifacts: results_post.json, log_post.txt, `Shared/results/results_pre.json`, `Shared/results/aggregated_metrics.json`.
+
+---
+
+## 📓 Evidence
+- Legacy fail: `tests/test_api_integration.py::test_api_springfield_returns_500_error` → 500 (NullPointerException).
+- Post logs (log_post.txt): JSON entries with `request_id`, `appointment_id`, `idempotency_key`, `attempt`, `error/reason`.
+
+---
+
+## ✅ Completion Summary
+- Greenfield **appointment service** implemented under raptor-secondary with idempotency, retries/backoff, circuit breaker, saga/outbox, and structured logging.
+- ≥6 integration tests authored and **executed** (`pytest -q`): **6 passed**, metrics recorded.
+- Legacy tests executed: **1 failure** (expected) documenting root cause.
+- Deliverables authored: `compare_report.md`, README.md, run scripts, test data, logs/results.
+
+Made changes.
+
+CCJJLL630: Please execute a full validation of the completed project.
+Your tasks include:
+Run the entire project using the provided environment setup and execution scripts.
+Verify that the system launches successfully without errors.
+Execute all automated test cases and ensure they all pass.
+Capture the outputs, logs, and any error traces if failures occur.
+Confirm that the project meets the expected functionality and behaves consistently under all provided test scenarios.
+Summarize the runtime results and explicitly state whether all test cases passed.
+
+GitHub Copilot: Created 5 todos
+
+Starting: *Run raptor-secondary setup* (1/5)
+
+Ran terminal command: cd c:\c\workspace\raptor-secondary; powershell -File setup.ps1
+
+Completed: *Run raptor-secondary setup* (1/5)
+
+Starting: *Run raptor-secondary tests* (2/5)
+
+Ran terminal command: powershell -File run_tests.ps1
+
+Completed: *Run raptor-secondary tests* (2/5)
+
+Ran terminal command: C:/pythonEnv3.12/.venv/Scripts/python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+
+Ran terminal command: cd c:\c\workspace\raptor-secondary; C:/pythonEnv3.12/.venv/Scripts/python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000 --app-dir c:\c\workspace\raptor-secondary
+
+Ran terminal command: cd c:\c\workspace\raptor-secondary; C:/pythonEnv3.12/.venv/Scripts/python.exe -c "import urllib.request, json; resp=urllib.request.urlopen('http://127.0.0.1:8000/health'); print(resp.status, resp.read().decode())"
+
+Checked background terminal output
+
+Ran terminal command: $ErrorActionPreference = 'Stop';
+$root = 'c:\c\workspace\raptor-secondary';
+$python = 'C:/pythonEnv3.12/.venv/Scripts/python.exe';
+$proc = Start-Process -FilePath $python -ArgumentList '-m','uvicorn','src.api:app','--host','127.0.0.1','--port','8000','--app-dir',$root -WorkingDirectory $root -PassThru -WindowStyle Hidden;
+Start-Sleep -Seconds 2;
+$response = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/health' -UseBasicParsing;
+$response.StatusCode;
+$response.Content;
+$proc | Stop-Process -Force;
+
+
+Ran terminal command: $ErrorActionPreference='Stop'; $root='c:\c\workspace\raptor-secondary'; $python='C:/pythonEnv3.12/.venv/Scripts/python.exe'; $proc = Start-Process -FilePath $python -ArgumentList '-m','uvicorn','src.api:app','--host','127.0.0.1','--port','8000','--app-dir',$root -WorkingDirectory $root -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 2; try { $resp = Invoke-WebRequest -Uri 'http://127.0.0.1:8000/health' -UseBasicParsing; Write-Output $resp.StatusCode; Write-Output $resp.Content; } catch { Write-Error $_ } finally { $proc | Stop-Process -Force }
+
+Completed: *Launch raptor-secondary API* (3/5)
+
+Starting: *Run issue_project tests* (4/5)
+
+Ran terminal command: cd c:\c\workspace\issue_project; powershell -File run_tests.ps1
+
+Completed: *Run issue_project tests* (4/5)
+
+Read [](file:///c%3A/c/workspace/raptor-secondary/results/results_post.json)
+
+Read [](file:///c%3A/c/workspace/raptor-secondary/logs/log_post.txt)
+
+Starting: *Summarize validation* (5/5)
+
+Completed: *Summarize validation* (5/5)
+
+## ✅ Validation Summary
+
+| Project            | Script / Action                          | Result                                 | Notes |
+|--------------------|------------------------------------------|-----------------------------------------|-------|
+| raptor-secondary | `setup.ps1`                             | ✅ Dependencies installed (pip upgrade notice only) | |
+| raptor-secondary | `run_tests.ps1`                         | ✅ **6/6** tests passed                 | See results_post.json |
+| raptor-secondary | API launch (`uvicorn src.api:app`)       | ✅ `/health` returned **200 {"status":"ok"}** | Started via `Start-Process`; clean shutdown |
+| issue_project    | `run_tests.ps1`                         | ⚠️ **7/8** tests passed; 1 expected failure | `test_api_springfield_returns_500_error` fails (known bug) |
+
+**Explicit outcome:** All **raptor-secondary** test cases passed. The legacy issue_project still has the deliberately planted failure (Springfield 500).
+
+---
+
+## 🔧 Commands Executed (Windows PowerShell)
+
+- `c:\c\workspace\raptor-secondary> .\setup.ps1`
+- `c:\c\workspace\raptor-secondary> .\run_tests.ps1`
+- `Start-Process ... uvicorn src.api:app ...; Invoke-WebRequest http://127.0.0.1:8000/health`
+- `c:\c\workspace\issue_project> .\run_tests.ps1`
+
+---
+
+## 📊 Key Artifacts
+
+| File | Purpose |
+|------|---------|
+| results_post.json | Test pass/fail + p50/p95 durations |
+| log_post.txt | Structured logs (request_id, appointment_id, attempts, errors) |
+| results_pre.json | Legacy pre-change summary (1 failing test) |
+
+**Sample health check:** `200 {"status":"ok"}`
+
+---
+
+## 📁 Notable Outputs
+
+**results_post.json (excerpt)**  
+- `total_tests`: 6  
+- `pass_count`: 6  
+- `p50_duration_s`: 0.0175  
+- `p95_duration_s`: 0.0329  
+
+**issue_project failure:**  
+`tests/test_api_integration.py::test_api_springfield_returns_500_error` → 500 due to `NullPointerException: ... NoneType * int` (expected, known bug).
+
+---
+
+## 🏁 Conclusion
+
+- **Greenfield (raptor-secondary)**: Fully validated—setup, API launch, and automated tests all succeeded.
+- **Legacy (issue_project)**: One intentional failing test remains; behavior matches documented known issues.
+
+No additional errors or unexpected failures were observed.
