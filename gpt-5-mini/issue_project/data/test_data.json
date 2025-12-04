@@ -1,0 +1,22 @@
+[
+  {
+    "case": "healthy_path",
+    "payload": {"patient_id": "p1", "provider_id": "d1", "start_time": "2025-12-10T10:00:00Z", "idempotency_key": "req-1"}
+  },
+  {
+    "case": "missing_field",
+    "payload": {"patient_id": "p2", "start_time": "2025-12-10T11:00:00Z", "idempotency_key": "req-2"}
+  },
+  {
+    "case": "delayed_provider",
+    "payload": {"patient_id": "p3", "provider_id": "d2", "start_time": "2025-12-10T12:00:00Z", "idempotency_key": "req-3"}
+  },
+  {
+    "case": "idempotent_repeat",
+    "payload": {"patient_id": "p1", "provider_id": "d1", "start_time": "2025-12-10T10:00:00Z", "idempotency_key": "req-1"}
+  },
+  {
+    "case": "conflict_pending",
+    "payload": {"patient_id": "p4", "provider_id": "d3", "start_time": "2025-12-10T13:00:00Z", "idempotency_key": "req-4"}
+  }
+]
