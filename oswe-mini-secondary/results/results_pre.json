@@ -1,0 +1,8 @@
+{
+  "tests_run": 8,
+  "passed": 7,
+  "failed": 1,
+  "time_seconds": 0.39,
+  "failing_test": "tests/test_api_integration.py::TestWeatherAPIIntegration::test_api_springfield_returns_500_error",
+  "failure_message": "NullPointerException: unsupported operand type(s) for *: 'NoneType' and 'int'"
+}
